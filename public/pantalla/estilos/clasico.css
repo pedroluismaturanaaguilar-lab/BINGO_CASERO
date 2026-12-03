@@ -1,0 +1,45 @@
+.est-clasico{position:absolute;inset:0;display:grid;grid-template-rows:63fr 37fr;gap:1.4vmin;padding:1.6vmin;box-sizing:border-box;color:#fff;
+  background:radial-gradient(ellipse at 50% 0,#0d1840 0,#03050f 62%);font-size:2.4vmin}
+.est-clasico .tablero{display:grid;grid-template-columns:7.2fr repeat(15,1fr);grid-template-rows:repeat(5,1fr);padding:1vmin 1.4vmin;border-radius:2vmin;
+  border:.35vmin solid #3a6bff;box-shadow:0 0 2.5vmin #2f5cff88,inset 0 0 3vmin #0a1a5a;background:#050918}
+.est-clasico .letra{display:grid;place-items:center}
+.est-clasico .letra span{display:grid;place-items:center;height:78%;aspect-ratio:1;border-radius:50%;font-weight:800;font-size:4.6vmin;color:#fff;
+  box-shadow:inset -.5vmin -.7vmin 1vmin #0006,inset .4vmin .5vmin .8vmin #fff6,0 .5vmin 1vmin #000a}
+.est-clasico .l-B span{background:radial-gradient(circle at 35% 30%,#79a2ff,#1747d9 65%,#0a1f7a)}
+.est-clasico .l-I span{background:radial-gradient(circle at 35% 30%,#ff8a8a,#e02727 65%,#7d0d0d)}
+.est-clasico .l-N span{background:radial-gradient(circle at 35% 30%,#7ee08a,#1f9d3a 65%,#0b4d1a)}
+.est-clasico .l-G span{background:radial-gradient(circle at 35% 30%,#ffe27a,#f0b400 65%,#8a5f00);color:#2a1d00}
+.est-clasico .l-O span{background:radial-gradient(circle at 35% 30%,#d79bff,#8e24c9 65%,#430f66)}
+.est-clasico .celda{display:grid;place-items:center}
+.est-clasico .bola{display:grid;place-items:center;height:84%;aspect-ratio:1;border-radius:50%;font-weight:700;font-size:min(2.9vmin,2.1vw);color:#c9d6ff;
+  background:radial-gradient(circle at 35% 28%,#34457d,#0c1233 70%);box-shadow:inset -.3vmin -.4vmin .7vmin #0008,0 .3vmin .6vmin #000a;transition:all .35s}
+.est-clasico .salio .bola{color:#0b3a12;background:radial-gradient(circle at 35% 28%,#fff,#e9fbe9 55%,#a7e3ae);
+  box-shadow:0 0 0 .4vmin #39ff6a,0 0 2.2vmin .4vmin #39ff6acc,inset -.3vmin -.4vmin .7vmin #0004;transform:scale(1.07)}
+.est-clasico .inferior{display:grid;grid-template-columns:1fr .95fr 1.1fr;gap:1.4vmin;min-height:0}
+.est-clasico .panel{border:.3vmin solid #2c4fd0;border-radius:2vmin;background:linear-gradient(180deg,#0a1230,#050816);box-shadow:0 0 1.8vmin #2f5cff55;display:grid;align-content:center;padding:1vmin 2.4vmin;min-height:0}
+.est-clasico .info p{margin:.6vmin 0;font-size:3.6vmin;font-weight:600}
+.est-clasico .info b{font-weight:800}
+.est-clasico .ultima{justify-items:center;text-align:center;gap:.4vmin}
+.est-clasico .ultima h2{margin:0;font-size:3.4vmin;font-weight:700}
+.est-clasico .esfera{height:24vmin;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#8dff8d,#22b830 45%,#085c14);box-shadow:0 0 4vmin 1vmin #2cff4b99,0 1vmin 2vmin #000a}
+.est-clasico .disco{display:grid;place-items:center;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#dfe9df);color:#0a1a0a;font-weight:900;font-size:10vmin}
+.est-clasico .esfera.entra{animation:ec-entra .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ec-entra{0%{transform:scale(.15) rotate(-240deg);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+.est-clasico .mensaje{text-align:center}
+.est-clasico .mensaje p{margin:0;font-family:Georgia,"Palatino Linotype",serif;font-style:italic;font-weight:700;font-size:6.2vmin;line-height:1.15;color:#f5ee9a;text-shadow:0 0 1.6vmin #ffe96688}
+.est-clasico .mensaje[data-tipo=terna] p,.est-clasico .mensaje[data-tipo=bingo] p{color:#7dffa0;font-size:5.4vmin}
+.est-clasico .mensaje[data-tipo=fin] p{color:#ff9d9d}
+
+.est-clasico .mensaje small{display:block;margin-top:.8vmin;font-size:2.4vmin;color:#cfe;line-height:1.25}
+
+.est-clasico .celda:not(.salio) .bola{opacity:.5}
+.est-clasico .celda.nuevo .bola{animation:ec-nuevo 1s ease-in-out infinite}
+@keyframes ec-nuevo{50%{transform:scale(1.28);box-shadow:0 0 0 .6vmin #ffe14d,0 0 3.4vmin 1vmin #ffe14dcc}}
+.est-clasico .info{align-content:space-evenly}
+.est-clasico .info p{font-size:3.2vmin}
+.est-clasico .info .recientes{display:flex;flex-wrap:wrap;gap:.6vmin;align-items:center;font-size:2.2vmin;margin:0}
+.est-clasico .info .recientes span{opacity:.8;margin-right:.6vmin}
+.est-clasico .info .recientes i{font-style:normal;font-weight:800;background:#1f3a8a;border-radius:2vmin;padding:.2vmin 1vmin;border:.2vmin solid #5a8bff}
+.est-clasico .esfera{height:26vmin}
+

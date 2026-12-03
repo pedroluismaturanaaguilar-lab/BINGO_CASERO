@@ -1,0 +1,20 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+#pantalla{position:fixed;inset:0}
+#btn-fs{position:fixed;right:.6vmin;top:.6vmin;z-index:50;opacity:0;border:0;border-radius:.8vmin;background:#0008;color:#fff;font-size:2.4vmin;padding:.4vmin 1vmin;cursor:pointer;transition:opacity .3s}
+#btn-fs:hover,#btn-fs:focus{opacity:.85}
+#aviso-audio{position:fixed;left:50%;bottom:1.2vmin;transform:translateX(-50%);z-index:50;background:#000b;color:#fff;padding:.8vmin 2vmin;border-radius:5vmin;font-size:2vmin;display:none}
+body.sin-audio #aviso-audio{display:block}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+
+#banner-estado{position:fixed;left:50%;top:1.2vmin;transform:translateX(-50%);z-index:40;padding:.8vmin 4vmin;border-radius:6vmin;font-weight:900;font-size:3.6vmin;letter-spacing:.2vmin;display:none;box-shadow:0 .8vmin 2.4vmin #000a;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+#banner-estado.ver{display:block;animation:bn-in .4s}
+#banner-estado.pausa{background:#ff9f1c;color:#2b1700}
+#banner-estado.cancelada{background:#e63946;color:#fff}
+#banner-estado.compras{background:#ffd23f;color:#2b2200}
+#banner-estado.ganga{background:#7c3aed;color:#fff}
+@keyframes bn-in{from{opacity:0;transform:translate(-50%,-3vmin)}to{opacity:1;transform:translate(-50%,0)}}
+#activar-sonido{position:fixed;left:50%;bottom:3vmin;transform:translateX(-50%);z-index:60;display:none;border:0;border-radius:3vmin;background:#1fa855;color:#fff;font-weight:900;font-size:4vmin;padding:1.4vmin 5vmin;cursor:pointer;box-shadow:0 1vmin 3vmin #000a;animation:lat 1.4s infinite}
+#activar-sonido small{display:block;font-weight:600;font-size:2vmin;opacity:.9;margin-top:.3vmin}
+body.sin-audio #activar-sonido{display:block}
+@keyframes lat{50%{transform:translateX(-50%) scale(1.06)}}
+

@@ -42,11 +42,11 @@ sus estadísticas desde el celular; el televisor muestra el sorteo con dos dise�
 
 | Panel | Dirección (puerto 3456) |
 |---|---|
-| Administrador (usuario `admin`, contraseña `admin123`) | http://localhost:3456/admin/ |
+| Administrador | http://localhost:3456/admin/ |
 | Pantalla del televisor | http://localhost:3456/pantalla/ |
 | Jugadores (el enlace de tu QR) | http://localhost:3456/jugador/ |
 
-Si copias tu carpeta `database/` de una versión anterior, se conserva y se actualiza sola (su contraseña de admin sigue siendo la vieja: `npm run reset-admin -- admin123`).
+En la primera ejecución, el servidor crea el administrador indicado por `ADMIN_USER`. Configura `ADMIN_PASSWORD` en `.env` antes de arrancar o copia la contraseña temporal que se muestra una sola vez en la consola. Si copias tu carpeta `database/` de una versión anterior, se conserva y se actualiza sola; para cambiar la contraseña ejecuta `npm run reset-admin -- <nueva-clave>`.
 
 ## ⚠️ Para probar con varios jugadores
 Todas las pestañas de **un mismo navegador comparten la sesión**: si abres dos pestañas, son la misma persona. Para probar con Luis y Pedro usa
@@ -102,3 +102,4 @@ Hay pruebas con servidor real y base temporal (`npm test`); las de la versión 5
 
 ## No incluido todavía
 Máquina de bolas animada en el televisor, pantalla de los 100 cartones entre partidas, reportes Excel/PDF, copias de seguridad desde el panel, y PostgreSQL/Render (hoy SQLite).
+

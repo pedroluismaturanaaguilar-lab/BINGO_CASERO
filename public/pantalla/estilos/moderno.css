@@ -1,0 +1,43 @@
+.est-moderno{position:absolute;inset:0;display:grid;grid-template-rows:64fr 36fr;box-sizing:border-box;color:#fff;font-size:2.4vmin;
+  background:linear-gradient(180deg,#f2b81c 0,#d98b0b 62%,#3a1a86 62.1%,#2a1068 100%)}
+.est-moderno .tablero{display:grid;grid-template-columns:7.4fr repeat(15,1fr);grid-template-rows:repeat(5,1fr);gap:.55vmin;margin:1.6vmin 1.8vmin .6vmin;padding:1vmin;
+  border-radius:2vmin;background:linear-gradient(135deg,#ffd75e,#f0a800 50%,#ffd75e);box-shadow:0 .8vmin 2vmin #0006,inset 0 0 1.4vmin #fff8}
+.est-moderno .letra{display:grid;place-items:center}
+.est-moderno .letra span{display:grid;place-items:center;height:86%;aspect-ratio:1;border-radius:50%;font-weight:900;font-size:4.4vmin;color:#fff;border:.5vmin solid #fff;box-shadow:0 .4vmin .9vmin #0007}
+.est-moderno .l-B span{background:linear-gradient(160deg,#ef4b4b,#b81414)}
+.est-moderno .l-I span{background:linear-gradient(160deg,#ff9a3c,#d46500)}
+.est-moderno .l-N span{background:linear-gradient(160deg,#4cd05a,#14802a)}
+.est-moderno .l-G span{background:linear-gradient(160deg,#4ba3ff,#1259c9)}
+.est-moderno .l-O span{background:linear-gradient(160deg,#b36bff,#6a1bb8)}
+.est-moderno .celda{display:grid;place-items:center;border-radius:.9vmin;background:linear-gradient(180deg,#fffdf2,#fff0c4);color:#3a1a6e;font-weight:800;font-size:min(3.3vmin,2.3vw);
+  box-shadow:inset 0 -.3vmin .4vmin #d6a82a55,0 .2vmin .3vmin #0003;transition:background .4s,color .4s,transform .4s}
+.est-moderno .celda.salio{background:linear-gradient(180deg,#2fd45a,#0f8f33);color:#fff;transform:scale(1.04);box-shadow:0 0 1.6vmin #32ff6a99,inset 0 .2vmin .4vmin #fff6}
+.est-moderno .inferior{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:1.4vmin;padding:0 2.4vmin 1.6vmin;
+  background:radial-gradient(ellipse at 50% 40%,#ffffff33,#0000 55%)}
+.est-moderno .recientes{border:.45vmin solid #9d5cff;border-radius:5vmin;padding:1.2vmin 2vmin;background:#1b0b4acc}
+.est-moderno h3{margin:0 0 .6vmin;font-size:3vmin}
+.est-moderno .fila{display:flex;gap:1.2vmin;align-items:center;min-height:11vmin}
+.est-moderno .fila em{opacity:.7}
+.est-moderno .mini{display:grid;place-items:center;width:10.5vmin;aspect-ratio:1;border-radius:50%;border:.7vmin solid;position:relative;background:#fff;color:#111;box-shadow:0 .4vmin .8vmin #0008}
+.est-moderno .mini i{position:absolute;top:1.2vmin;font-style:normal;font-size:2.2vmin;font-weight:700}
+.est-moderno .mini b{font-size:4.2vmin;margin-top:1.6vmin}
+.est-moderno .b-B{border-color:#2b86ff}.est-moderno .b-I{border-color:#ff5a5a}.est-moderno .b-N{border-color:#35c24c}.est-moderno .b-G{border-color:#ffb81f}.est-moderno .b-O{border-color:#a45bff}
+.est-moderno .centro{display:grid;justify-items:center;gap:1vmin;margin-top:-9vmin}
+.est-moderno .bola-grande{display:grid;place-items:center;align-content:center;height:27vmin;aspect-ratio:1;border-radius:50%;border:2vmin solid #2b86ff;background:#fff;color:#111;
+  box-shadow:0 0 5vmin 1.4vmin #ffe27acc,0 1.4vmin 3vmin #000a;line-height:1}
+.est-moderno .bola-grande i{font-style:normal;font-weight:800;font-size:6.4vmin}
+.est-moderno .bola-grande b{font-weight:900;font-size:10.5vmin}
+.est-moderno .bola-grande[data-letra=B]{border-color:#2b86ff}.est-moderno .bola-grande[data-letra=I]{border-color:#ff5a5a}.est-moderno .bola-grande[data-letra=N]{border-color:#35c24c}
+.est-moderno .bola-grande[data-letra=G]{border-color:#ffb81f}.est-moderno .bola-grande[data-letra=O]{border-color:#a45bff}
+.est-moderno .bola-grande.entra{animation:em-pop .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes em-pop{0%{transform:translateY(14vmin) scale(.1);opacity:0;filter:brightness(2.4)}55%{transform:scale(1.22);filter:brightness(1.5)}100%{transform:none;opacity:1;filter:none}}
+.est-moderno .banner{min-width:30vmin;text-align:center;padding:.8vmin 4vmin;border-radius:5vmin;font-weight:900;font-size:4.4vmin;background:linear-gradient(180deg,#3fdc66,#0f9a36);border:.4vmin solid #b8ffc9;box-shadow:0 .5vmin 1.2vmin #0006}
+.est-moderno .banner:empty{display:none}
+.est-moderno .banner[data-tipo=terna],.est-moderno .banner[data-tipo=bingo]{background:linear-gradient(180deg,#ffd34a,#e08a00);color:#3a1a00}
+.est-moderno .datos{border:.45vmin solid #9d5cff;border-radius:2.4vmin;padding:1.2vmin 2.4vmin;background:#1b0b4acc}
+.est-moderno .datos p{margin:.5vmin 0;font-size:3.4vmin;font-weight:600}
+
+.est-moderno .celda:not(.salio){opacity:.72}
+.est-moderno .celda.nuevo{animation:em-nuevo 1s ease-in-out infinite;z-index:2;position:relative}
+@keyframes em-nuevo{50%{transform:scale(1.22);box-shadow:0 0 0 .5vmin #fff,0 0 3vmin 1vmin #32ff6acc}}
+

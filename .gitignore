@@ -1,0 +1,9 @@
+node_modules/
+.env
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/PRIMER_ACCESO.txt
+database/respaldos/
+*.log
+
