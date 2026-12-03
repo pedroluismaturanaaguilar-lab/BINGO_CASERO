@@ -19,9 +19,21 @@ function parseCookies(header) {
 }
 
 function crearAdminInicial() {
-  if (db.prepare('SELECT COUNT(*) c FROM administradores').get().c > 0) return null;
-  // Solo las pruebas conservan una clave fija. En una instalación limpia se
-  // genera una clave temporal si el operador no definió ADMIN_PASSWORD.
+  const existente = db.prepare('SELECT COUNT(*) c FROM administradores').get().c;
+  if (existente > 0) {
+    // Render puede conservar SQLite entre reinicios. Si hay clave configurada,
+    // alinea la cuenta existente con el secreto actual sin exponerlo en el repo.
+    if (cfg.adminPassword) {
+      const admin = db.prepare('SELECT id, password_hash FROM administradores WHERE usuario = ?').get(cfg.adminUser);
+      if (admin && !bcrypt.compareSync(cfg.adminPassword, admin.password_hash)) {
+        db.prepare('UPDATE administradores SET password_hash = ? WHERE id = ?')
+          .run(bcrypt.hashSync(cfg.adminPassword, 12), admin.id);
+        db.prepare('DELETE FROM sesiones').run();
+      }
+    }
+    return null;
+  }
+  // Si no se configura una clave, se genera una temporal y se muestra una sola vez.
   const password = cfg.adminPassword || (process.env.NODE_ENV === 'test' ? 'admin123' : crypto.randomBytes(24).toString('base64url'));
   db.prepare('INSERT INTO administradores (usuario, password_hash) VALUES (?, ?)')
     .run(cfg.adminUser, bcrypt.hashSync(password, 12));
