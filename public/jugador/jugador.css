@@ -293,3 +293,19 @@ main.inicio .lado .cantar .mini{min-height:42px}
   main.inicio .lado{position:static;flex:none}
   main.inicio .lado .mini{min-height:32px;padding:5px 8px;font-size:10px}
 }
+
+
+/* Cuatro cartones visibles en vertical: cuadrícula 2 x 2 en la pantalla. */
+@media (orientation:portrait) and (max-width:899px){
+  body.sin-scroll.vista-cuatro{overflow:hidden}
+  body.sin-scroll.vista-cuatro main.inicio{height:calc(100dvh - 62px);min-height:0;overflow:hidden}
+  body.sin-scroll.vista-cuatro main.inicio .inicio-wrap{height:100%;min-height:0}
+  body.sin-scroll.vista-cuatro main.inicio .inicio-grid{flex:1;min-height:0}
+  body.sin-scroll.vista-cuatro main.inicio .zona{flex:1;min-height:0;overflow:hidden}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:5px}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4 .cj{min-height:0;padding:3px;border-radius:8px}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4 .cj h3{font-size:clamp(10px,2.1vh,14px)}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4 .cgrid{gap:2px}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4 .ce{font-size:clamp(11px,2.8vh,20px);border-radius:4px}
+  body.sin-scroll.vista-cuatro main.inicio .cartones.v4 .ce.th{font-size:clamp(10px,2.4vh,16px)}
+}
