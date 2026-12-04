@@ -233,3 +233,63 @@ main.inicio .cartones.v5,main.inicio .cartones.v6{grid-template-columns:1fr 1fr;
   .lado .acciones-cartones small{grid-column:1/-1}
   .lado .acciones-cartones .mini{min-height:38px;font-size:12px}
 }
+
+
+/* Panel del jugador: cartones a todo el ancho y controles debajo. */
+main.inicio .inicio-grid{display:flex;flex-direction:column;gap:6px}
+main.inicio .zona{flex:1;min-height:0}
+main.inicio .lado{flex:none;display:flex;flex-direction:row;align-items:stretch;justify-content:center;gap:6px;overflow:visible;padding:5px;background:#eef2fb;border-radius:12px}
+main.inicio .lado .grp{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px}
+main.inicio .lado .mini{min-height:38px;padding:8px 10px;font-size:12px}
+main.inicio .lado .acciones-inicio{display:flex;flex-wrap:wrap}
+main.inicio .lado .paginacion{gap:8px}
+main.inicio .lado .paginacion .fila2{display:flex;gap:5px}
+main.inicio .lado .cantar{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+main.inicio .lado .cantar .mini{min-height:42px}
+.config-header{border:0;border-radius:9px;padding:8px 11px;background:#fff;color:#4c1d95;font-weight:900;font-size:12px;white-space:nowrap}
+.configuracion{max-width:760px;margin:0 auto;padding:18px}
+.configuracion h2{margin:12px 0}
+.config-panel{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0002}
+.config-panel h3{margin:14px 0 6px}
+.config-panel p{margin:5px 0 12px}
+.config-modos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.config-modos button{border:2px solid #d5dcef;border-radius:12px;background:#fff;padding:12px;font-weight:900;color:var(--txt)}
+.config-modos button.on{border-color:var(--m2);background:var(--m2);color:#fff}
+.config-modos small{display:block;margin-top:5px;font-size:12px;font-weight:600}
+.config-vistas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.config-vistas .mini{font-size:16px;min-height:44px}
+.config-vistas .mini.on{background:var(--m2);color:#fff}
+.nota-config{font-size:13px;color:#4a5578}
+@media (max-width:899px){
+  .config-header{padding:7px;font-size:10px}
+  .configuracion{padding:12px}
+  .config-modos{grid-template-columns:1fr}
+  main.inicio .lado{position:sticky;bottom:0;z-index:8;box-shadow:0 -3px 12px #0002}
+  main.inicio .lado .acciones-inicio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  main.inicio .lado .cantar{grid-column:auto}
+  main.inicio .lado .mini{min-height:40px;padding:7px 6px;font-size:11px}
+}
+@media (orientation:landscape) and (max-width:899px){
+  body.sin-scroll{overflow:hidden}
+  main.inicio{height:calc(100dvh - 62px);min-height:0;overflow:hidden}
+  main.inicio .inicio-wrap{height:100%;min-height:0}
+  main.inicio .inicio-grid{min-height:0}
+  main.inicio .zona{overflow:hidden}
+  main.inicio .cartones,
+  main.inicio .cartones.v1,
+  main.inicio .cartones.v2,
+  main.inicio .cartones.v3,
+  main.inicio .cartones.v4,
+  main.inicio .cartones.v5,
+  main.inicio .cartones.v6{height:100%;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+  main.inicio .cartones.v1{grid-template-columns:1fr;grid-template-rows:1fr}
+  main.inicio .cartones.v2{grid-template-rows:repeat(1,minmax(0,1fr))}
+  main.inicio .cartones.v3{grid-template-rows:repeat(2,minmax(0,1fr))}
+  main.inicio .cartones.v4{grid-template-rows:repeat(2,minmax(0,1fr))}
+  main.inicio .cartones .cj{min-height:0;padding:3px}
+  main.inicio .cgrid{gap:2px}
+  main.inicio .ce{font-size:clamp(9px,4vh,22px)}
+  main.inicio .ce.th{font-size:clamp(8px,3.2vh,18px)}
+  main.inicio .lado{position:static;flex:none}
+  main.inicio .lado .mini{min-height:32px;padding:5px 8px;font-size:10px}
+}
