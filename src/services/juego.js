@@ -289,14 +289,20 @@ function cartonesEnJuego(pid, soloAuto) {
 // Busca ganadores en TODOS los cartones automáticos (nunca se detiene en el primero).
 function detectar(p, tipo, orden) {
   const grupos = gruposDe(p, tipo);
-  const ya = db.prepare('SELECT carton_numero, bola_orden FROM ganadores WHERE partida_id = ? AND tipo = ?').all(p.id, tipo);
+  const ya = db.prepare('SELECT carton_numero, jugador_id, bola_orden FROM ganadores WHERE partida_id = ? AND tipo = ?').all(p.id, tipo);
   const premiada = ya.length ? Math.min(...ya.map((x) => x.bola_orden)) : null;
-  const tienen = new Set(ya.map((x) => x.carton_numero)), nuevos = [];
+  const tienen = new Set(ya.map((x) => x.carton_numero));
+  const jugadoresGanadores = new Set(ya.map((x) => x.jugador_id));
+  const porJugador = new Map();
   for (const c of cartonesEnJuego(p.id, true)) {
-    if (tienen.has(c.n)) continue;
+    if (tienen.has(c.n) || jugadoresGanadores.has(c.jugador_id)) continue;
     const co = PT.ordenCompletado(c.filas, grupos, orden, null);
-    if (co !== null && (premiada === null || co <= premiada)) nuevos.push({ carton: c.n, jugador: c.jugador_id, co });
+    if (co === null || (premiada !== null && co > premiada)) continue;
+    const candidato = { carton: c.n, jugador: c.jugador_id, co };
+    const anterior = porJugador.get(c.jugador_id);
+    if (!anterior || co < anterior.co || (co === anterior.co && c.n < anterior.carton)) porJugador.set(c.jugador_id, candidato);
   }
+  const nuevos = [...porJugador.values()];
   if (nuevos.length && !hayPagados(p.id, tipo)) {
     const ins = db.prepare("INSERT INTO ganadores (partida_id, tipo, carton_numero, jugador_id, bola_orden, origen) VALUES (?, ?, ?, ?, ?, 'automatico')");
     for (const n of nuevos) ins.run(p.id, tipo, n.carton, n.jugador, n.co);
@@ -396,6 +402,9 @@ function reclamar(jugadorId, n, tipo) {
     };
     if (co === null) return rechazo('Faltan números sorteados o marcados.');
     if (hayPagados(p.id, tipo)) return rechazo(`Los premios de ${T} ya fueron entregados.`);
+    if (db.prepare('SELECT 1 FROM ganadores WHERE partida_id = ? AND tipo = ? AND jugador_id = ?').get(p.id, tipo, jugadorId)) {
+      return rechazo(`Ya tienes un ${T.toLowerCase()} reconocido en esta partida.`);
+    }
     if (premiada !== null && co > premiada) return rechazo(`Ya hay ganadores de ${T} con una bola anterior.`);
     if (tipo === 'bingo' && p.estado === 'pausada') return rechazo('El sorteo está en pausa.');
     db.prepare("INSERT INTO ganadores (partida_id, tipo, carton_numero, jugador_id, bola_orden, origen) VALUES (?, ?, ?, ?, ?, 'manual')").run(p.id, tipo, n, jugadorId, co);
