@@ -1,12 +1,12 @@
 // Patrones de terna y bingo. Funciones puras.
-// TERNA: tres números de una misma línea (fila, columna o diagonal), no hace falta que estén seguidos.
+// TERNA: tres casillas contiguas en línea recta, horizontal o vertical.
 // BINGO: las cinco modalidades están SIEMPRE activas: línea horizontal, vertical, diagonal, cuatro esquinas y cartón completo.
 const R5 = [0, 1, 2, 3, 4];
 const FILAS = R5.map((r) => R5.map((c) => [r, c]));
 const COLUMNAS = R5.map((c) => R5.map((r) => [r, c]));
 const DIAGONALES = [R5.map((i) => [i, i]), R5.map((i) => [i, 4 - i])];
-const combinaciones3 = (a) => { const o = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) for (let k = j + 1; k < a.length; k++) o.push([a[i], a[j], a[k]]); return o; };
-const TERNAS = [...FILAS, ...COLUMNAS, ...DIAGONALES].flatMap(combinaciones3); // 12 líneas x 10 combinaciones
+const triosContiguos = (a) => Array.from({ length: a.length - 2 }, (_, i) => a.slice(i, i + 3));
+const TERNAS = [...FILAS, ...COLUMNAS].flatMap(triosContiguos);
 const PATRONES = {
   horizontal: FILAS,
   vertical: COLUMNAS,
@@ -34,4 +34,3 @@ function ordenCompletado(filas, grupos, orden, marcas) {
   return mejor;
 }
 module.exports = { TERNAS, PATRONES, BINGO_TODOS, ordenCompletado };
-
