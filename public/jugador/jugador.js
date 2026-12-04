@@ -23,7 +23,7 @@
     if (!r.ok) { const e = new Error(d.error || 'Ocurrió un error. Intenta de nuevo.'); e.status = r.status; e.datos = d; throw e; }
     return d;
   }
-  const ruta = () => (['inicio', 'elegir', 'reservar', 'comprobantes', 'estadisticas'].includes((location.hash || '').slice(1)) ? location.hash.slice(1) : 'inicio');
+  const ruta = () => (['inicio', 'configuracion', 'elegir', 'reservar', 'comprobantes', 'estadisticas'].includes((location.hash || '').slice(1)) ? location.hash.slice(1) : 'inicio');
 
   // ---------- Modal ----------
   function abrirModal(html) { const m = $('#modal'); m.innerHTML = `<div class="hoja" role="dialog" aria-modal="true">${html}</div>`; m.hidden = false; }
@@ -76,12 +76,19 @@
   function cerrarBarra() { $('#barra')?.remove(); }
   function marco(contenido, clase) {
     document.body.classList.toggle('sin-scroll', clase === 'inicio');
+    const p = yo?.juego?.partida;
+    const enJuego = !!p && !yo.juego.coleccion && ['en_juego', 'pausada', 'bingo'].includes(p.estado);
+    const mostrarConfig = !enJuego && ruta() !== 'configuracion';
     $('#app').innerHTML = `<header><button class="hamb" id="hamb" aria-label="Menú">☰</button><h1>BINGO CASERO 75</h1>
+      ${mostrarConfig ? '<button class="config-header" data-ir="configuracion">CONFIGURACIÓN</button>' : ''}
       <span id="wifi" class="${sinConexion ? '' : 'on'}"></span><div class="quien">${esc(yo.jugador.nombre)}<br>${esc(yo.jugador.codigo)}</div></header>
       <main class="${clase || ''}">${contenido}</main>`;
     let m = $('#menu'); if (!m) { m = document.createElement('nav'); m.id = 'menu'; m.hidden = true; document.body.appendChild(m); }
     const r = ruta();
-    m.innerHTML = [['inicio', '🏠 Inicio'], ['elegir', '🎟️ Elegir cartones']].map(([k, n]) => `<button data-ir="${k}" class="${r === k ? 'on' : ''}">${n}</button>`).join('')
+    const rutas = [['inicio', '🏠 Inicio']];
+    if (!enJuego) rutas.push(['configuracion', '⚙️ Configuración']);
+    rutas.push(['elegir', '🎟️ Elegir cartones']);
+    m.innerHTML = rutas.map(([k, n]) => `<button data-ir="${k}" class="${r === k ? 'on' : ''}">${n}</button>`).join('')
       + '<button data-pagarmenu>💳 Comprar / Pagar</button>'
       + [['reservar', '📌 Reservar cartones'], ['comprobantes', '🧾 Comprobantes'], ['estadisticas', '📊 Estadísticas']].map(([k, n]) => `<button data-ir="${k}" class="${r === k ? 'on' : ''}">${n}</button>`).join('')
       + '<button class="salir" id="salir">🚪 Cerrar sesión</button><button class="salir" id="eliminar">🗑️ Cerrar y eliminar cuenta</button>';
@@ -131,12 +138,11 @@
   }
   function ladoHTML(j, manual, iniciada, total) {
     const b = (txt, attrs, cls) => `<button class="mini ${cls || ''}" ${attrs}>${txt}</button>`;
-    return `<aside class="lado">
-      ${!j.coleccion && !iniciada ? `<div class="grp modo"><small>Modo</small>${b('AUTO', `data-modo="automatico"`, manual ? '' : 'on')}${b('MANUAL', `data-modo="manual"`, manual ? 'on' : '')}</div>` : ''}
-      <div class="grp vistas"><small>Ver</small><div class="fila6">${[1, 2, 3, 4, 5, 6].map((n) => b(n, `data-vista="${n}"`, vistaN === n ? 'on' : '')).join('')}</div></div>
+    const gestionar = j.coleccion && !yo.pendiente;
+    return `<aside class="lado ${iniciada ? 'en-juego' : 'pre-juego'}">
+      ${gestionar ? `<div class="grp acciones-inicio">${b('PAGAR', 'data-pagarcol')}${b('AÑADIR CARTÓN', 'data-ir="elegir"')}${b('QUITAR CARTÓN', 'data-elimcol')}</div>` : ''}
       ${total > vistaN ? `<div class="grp paginacion"><small>${pag + 1}-${Math.min(total, pag + vistaN)} / ${total}</small><div class="fila2">${b('‹', `data-pag="-1" ${pag <= 0 ? 'disabled' : ''}`)}${b('›', `data-pag="1" ${pag + vistaN >= total ? 'disabled' : ''}`)}</div></div>` : ''}
       ${!j.coleccion && manual && iniciada ? `<div class="grp cantar">${b('CANTAR TERNA', `data-reclamar="terna" ${j.partida.modalidad !== 'tabla_llena' ? '' : 'disabled'}`, 'verde')}${b('CANTAR BINGO', `data-reclamar="bingo"`, 'rojo')}</div>` : ''}
-      <div class="grp acciones-cartones"><small>Cartones</small>${b('Pagar', 'data-pagarcol')}${b('Añadir', 'data-ir="elegir"')}${b('Quitar', 'data-elimcol')}</div>
     </aside>`;
   }
   function pintarInicio() {
@@ -150,7 +156,29 @@
       ? '<div class="vacio"><h3>Todavía no tienes cartones</h3><p>Añade tus cartones para empezar a jugar.</p><button class="btn" data-ir="elegir">Añadir cartón</button></div>'
       : `<div class="cartones v${vistaN}">${visibles.map((c) => cartonJuego(c, j, c.jugable ? drawn : new Set(), manual && c.jugable)).join('')}</div>`;
     const franja = j.coleccion ? '' : p.estado === 'pausada' ? '<div class="franja pausa">⏸ PARTIDA EN PAUSA</div>' : p.estado === 'cancelada' ? '<div class="franja canc">PARTIDA CANCELADA</div>' : '';
-    marco(`<div class="inicio-wrap">${franja}<div class="inicio-grid"><div class="zona">${centro}</div>${ladoHTML(j, manual, iniciada, total)}</div></div>`, 'inicio');
+    marco(`<div class="inicio-wrap">${franja}<div class="inicio-grid ${iniciada ? 'jugando' : ''}"><div class="zona">${centro}</div>${ladoHTML(j, manual, iniciada, total)}</div></div>`, 'inicio');
+  }
+
+  function pintarConfiguracion() {
+    const j = yo.juego, p = j.partida;
+    const iniciada = !j.coleccion && ['en_juego', 'pausada', 'bingo'].includes(p.estado);
+    if (iniciada) { location.hash = '#inicio'; return; }
+    cerrarBarra();
+    const manual = j.modo === 'manual';
+    marco(`<button class="btn gris volver-juego" data-ir="inicio">← Volver a mis cartones</button>
+      <h2>Configuración del jugador</h2>
+      <section class="config-panel">
+        <h3>Forma de jugar</h3>
+        <p>Elige tu modo antes de que comience la partida. Se conservará durante toda la ronda.</p>
+        <div class="config-modos">
+          <button class="${manual ? '' : 'on'}" data-modo="automatico">AUTOMÁTICO<small>El sistema valida tus cartones.</small></button>
+          <button class="${manual ? 'on' : ''}" data-modo="manual">MANUAL<small>Tú marcas los números y cantas terna o bingo.</small></button>
+        </div>
+        <h3>Cartones visibles</h3>
+        <p>Selecciona cuántos quieres mostrar a la vez durante la partida.</p>
+        <div class="config-vistas">${[1, 2, 3, 4, 5, 6].map((n) => `<button class="mini ${vistaN === n ? 'on' : ''}" data-vista="${n}">${n}</button>`).join('')}</div>
+        <p class="nota-config">Durante la partida podrás pasar al siguiente grupo de cartones desde la pantalla principal.</p>
+      </section>`, 'configuracion');
   }
 
   // ---------- Pagar de nuevo / eliminar cartones de MI colección ----------
@@ -348,7 +376,7 @@
   function pintar() {
     if (!yo) return;
     const r = ruta();
-    if (r === 'inicio') pintarInicio(); else if (r === 'elegir') pintarElegir();
+    if (r === 'inicio') pintarInicio(); else if (r === 'configuracion') pintarConfiguracion(); else if (r === 'elegir') pintarElegir();
     else if (r === 'reservar') pintarReservar().catch((e) => aviso(e.message, 'mal'));
     else if (r === 'comprobantes') pintarComprobantes().catch((e) => aviso(e.message, 'mal'));
     else pintarEstadisticas().catch((e) => aviso(e.message, 'mal'));
@@ -382,7 +410,7 @@
       if (t.dataset.selres) { const n = Number(t.dataset.selres); selRes.has(n) ? selRes.delete(n) : selRes.add(n); return dibujarReservar(); }
       if (t.dataset.pagarcol !== undefined) return accionPagar();
       if (t.dataset.elimcol !== undefined) return accionQuitar();
-      if (t.dataset.vista) { vistaN = Number(t.dataset.vista); guardar('bingo_vista', vistaN); pag = Math.floor(pag / vistaN) * vistaN; return pintarInicio(); }
+      if (t.dataset.vista) { vistaN = Number(t.dataset.vista); guardar('bingo_vista', vistaN); pag = Math.floor(pag / vistaN) * vistaN; return ruta() === 'configuracion' ? pintarConfiguracion() : pintarInicio(); }
       if (t.dataset.pag) { const tot = listaInicio().length; pag = Math.max(0, Math.min(tot - 1, pag + Number(t.dataset.pag) * vistaN)); return pintarInicio(); }
       if (t.dataset.visto) { await api('/api/jugador/aviso/visto', 'POST', { id: Number(t.dataset.visto) }).catch(() => {}); return recargar(); }
       if (t.dataset.modo) { await api('/api/jugador/modo', 'POST', { modo: t.dataset.modo }); return recargar(); }
