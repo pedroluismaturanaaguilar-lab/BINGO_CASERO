@@ -9,7 +9,7 @@
   let yo = null, cartones = [], sel = new Set(), socket = null, cargando = false, sinConexion = false, ultimoAnuncio = null, epoca = 0;
   let vistaN = Number(guardado('bingo_vista', '2')), pag = 0, modalidad = 'normal', compOcultos = false;
   let modoElegir = 'anadir', selElim = new Set(), cambiarDe = null, selRes = new Set(), datosRes = null;
-  if (![1, 2, 4].includes(vistaN)) vistaN = 2;
+  if (![1, 2, 3, 4, 5, 6].includes(vistaN)) vistaN = 2;
 
   function aviso(txt, tipo) {
     const t = $('#toast'); t.textContent = txt; t.className = 'ver ' + (tipo || '');
@@ -131,13 +131,12 @@
   }
   function ladoHTML(j, manual, iniciada, total) {
     const b = (txt, attrs, cls) => `<button class="mini ${cls || ''}" ${attrs}>${txt}</button>`;
-    const cantar = iniciada && manual;
     return `<aside class="lado">
-      ${j.coleccion ? '' : `<div class="grp"><small>Modo</small>${b('AUTO', `data-modo="automatico" ${iniciada ? 'disabled' : ''}`, manual ? '' : 'on')}${b('MANUAL', `data-modo="manual" ${iniciada ? 'disabled' : ''}`, manual ? 'on' : '')}</div>`}
-      <div class="grp"><small>Ver</small><div class="fila3">${[1, 2, 4].map((n) => b(n, `data-vista="${n}"`, vistaN === n ? 'on' : '')).join('')}</div></div>
-      ${total > vistaN ? `<div class="grp"><small>${pag + 1}-${Math.min(total, pag + vistaN)} / ${total}</small><div class="fila2">${b('‹', `data-pag="-1" ${pag <= 0 ? 'disabled' : ''}`)}${b('›', `data-pag="1" ${pag + vistaN >= total ? 'disabled' : ''}`)}</div></div>` : ''}
-      ${!j.coleccion && manual ? `<div class="grp"><small>Cantar</small>${b('TERNA', `data-reclamar="terna" ${cantar && j.partida.modalidad !== 'tabla_llena' ? '' : 'disabled'}`, 'verde')}${b('BINGO', `data-reclamar="bingo" ${cantar ? '' : 'disabled'}`, 'rojo')}</div>` : ''}
-      <div class="grp"><small>Cartones</small>${b('Pagar', 'data-pagarcol')}${b('Añadir', 'data-ir="elegir"')}${b('Quitar', 'data-elimcol')}</div>
+      ${!j.coleccion && !iniciada ? `<div class="grp modo"><small>Modo</small>${b('AUTO', `data-modo="automatico"`, manual ? '' : 'on')}${b('MANUAL', `data-modo="manual"`, manual ? 'on' : '')}</div>` : ''}
+      <div class="grp vistas"><small>Ver</small><div class="fila6">${[1, 2, 3, 4, 5, 6].map((n) => b(n, `data-vista="${n}"`, vistaN === n ? 'on' : '')).join('')}</div></div>
+      ${total > vistaN ? `<div class="grp paginacion"><small>${pag + 1}-${Math.min(total, pag + vistaN)} / ${total}</small><div class="fila2">${b('‹', `data-pag="-1" ${pag <= 0 ? 'disabled' : ''}`)}${b('›', `data-pag="1" ${pag + vistaN >= total ? 'disabled' : ''}`)}</div></div>` : ''}
+      ${!j.coleccion && manual && iniciada ? `<div class="grp cantar">${b('CANTAR TERNA', `data-reclamar="terna" ${j.partida.modalidad !== 'tabla_llena' ? '' : 'disabled'}`, 'verde')}${b('CANTAR BINGO', `data-reclamar="bingo"`, 'rojo')}</div>` : ''}
+      <div class="grp acciones-cartones"><small>Cartones</small>${b('Pagar', 'data-pagarcol')}${b('Añadir', 'data-ir="elegir"')}${b('Quitar', 'data-elimcol')}</div>
     </aside>`;
   }
   function pintarInicio() {
