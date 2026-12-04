@@ -195,3 +195,41 @@ main.inicio .cartones.v4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1f
 .c.resok{background:#0d9488}
 .totalres{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:12px;margin:10px 0;font-weight:800}
 
+/* Panel de juego en celulares: cartones a todo el ancho y controles en una barra inferior. */
+main.inicio .cartones.v3{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+main.inicio .cartones.v5,main.inicio .cartones.v6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+.fila6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+@media (max-width:899px){
+  body.sin-scroll{overflow-y:auto}
+  main.inicio{height:auto;min-height:calc(100dvh - 62px);padding:6px}
+  .inicio-wrap{height:auto;min-height:calc(100dvh - 74px)}
+  .inicio-grid{display:flex;flex-direction:column;gap:8px}
+  .zona{flex:none;min-height:0}
+  main.inicio .cartones,
+  main.inicio .cartones.v1,
+  main.inicio .cartones.v2,
+  main.inicio .cartones.v3,
+  main.inicio .cartones.v4,
+  main.inicio .cartones.v5,
+  main.inicio .cartones.v6{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:none;max-width:none;margin:0}
+  main.inicio .cartones .cj{min-height:230px}
+  main.inicio .cartones.v1 .cj{min-height:max(260px,calc(100dvh - 180px))}
+  .cgrid{gap:4px}
+  .ce{font-size:clamp(15px,5vw,30px)}
+  .ce.th{font-size:clamp(13px,4.5vw,24px)}
+  .lado{position:sticky;bottom:0;z-index:8;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;overflow:visible;padding:5px;background:#eef2fb;border-radius:12px;box-shadow:0 -3px 12px #0002}
+  .lado .grp{min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px}
+  .lado small{font-size:10px}
+  .lado .vistas{grid-column:1/-1;justify-content:stretch}
+  .fila6{flex:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .fila6 .mini{min-height:40px;padding:7px 1px;font-size:13px}
+  .lado .paginacion{justify-content:space-between}
+  .lado .paginacion .fila2{display:flex;gap:4px}
+  .lado .paginacion .mini{min-width:38px;min-height:40px;font-size:18px}
+  .lado .modo{grid-column:1/-1}
+  .lado .cantar{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .lado .cantar .mini{min-height:46px;font-size:14px}
+  .lado .acciones-cartones{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lado .acciones-cartones small{grid-column:1/-1}
+  .lado .acciones-cartones .mini{min-height:38px;font-size:12px}
+}
