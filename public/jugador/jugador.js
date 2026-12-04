@@ -7,7 +7,9 @@
   const guardado = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (_) { return d; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} }; // solo preferencias de pantalla; todo lo importante vive en el servidor
   let yo = null, cartones = [], sel = new Set(), socket = null, cargando = false, sinConexion = false, ultimoAnuncio = null, epoca = 0;
-  let vistaN = Number(guardado('bingo_vista', '2')), pag = 0, modalidad = 'normal', compOcultos = false;
+  const versionVista = guardado('bingo_vista_version', '');
+  if (!versionVista) { guardar('bingo_vista', '4'); guardar('bingo_vista_version', '4'); }
+  let vistaN = Number(guardado('bingo_vista', '4')), pag = 0, modalidad = 'normal', compOcultos = false;
   let modoElegir = 'anadir', selElim = new Set(), cambiarDe = null, selRes = new Set(), datosRes = null;
   if (![1, 2, 3, 4, 5, 6].includes(vistaN)) vistaN = 2;
 
@@ -76,6 +78,7 @@
   function cerrarBarra() { $('#barra')?.remove(); }
   function marco(contenido, clase) {
     document.body.classList.toggle('sin-scroll', clase === 'inicio');
+    document.body.classList.toggle('vista-cuatro', clase === 'inicio' && vistaN === 4);
     const p = yo?.juego?.partida;
     const enJuego = !!p && !yo.juego.coleccion && ['en_juego', 'pausada', 'bingo'].includes(p.estado);
     const mostrarConfig = !enJuego && ruta() !== 'configuracion';
