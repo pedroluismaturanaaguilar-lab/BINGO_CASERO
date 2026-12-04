@@ -2,7 +2,7 @@
 // Hay DOS voces: masculina (números del sorteo) y femenina (ganadores ya validados por el servidor).
 (function () {
   const root = document.getElementById('pantalla');
-  let estado = null, actual = null, ultimoAnuncio = null; // null = todavía no se cargó el estado inicial
+  let estado = null, estadoVisible = null, actual = null, ultimoAnuncio = null; // null = todavía no se cargó el estado inicial
   const NOMBRE_LETRA = { B: 'Be', I: 'I', N: 'Ene', G: 'Ge', O: 'O' };
 
   // ---------- Voces (compartidas por los dos estilos: no se duplican al cambiar de diseño) ----------
@@ -19,19 +19,22 @@
       if (rol === 'numero') return hombre || this.voces.find((v) => v !== mujer) || this.voces[0] || null;
       return mujer || this.voces.find((v) => v !== hombre) || this.voces[0] || null;
     },
-    decir(texto, rol, forzar) {
+    decir(texto, rol, forzar, alIniciar) {
       const c = estado?.config || {};
-      if (!('speechSynthesis' in window)) return;
-      if (!forzar && (rol === 'numero' ? !c.voz_numeros_activa : !c.voz_ganadores_activa)) return;
-      if (!this.activa) return; // el navegador no deja hablar hasta que se toque la pantalla una vez
-      if (rol === 'ganador') this.cola = this.cola.filter((x) => x.rol !== 'numero'); // la voz de los números calla mientras se anuncia
-      this.cola.push({ texto, rol });
+      if (!('speechSynthesis' in window)) return false;
+      if (!forzar && (rol === 'numero' ? !c.voz_numeros_activa : !c.voz_ganadores_activa)) return false;
+      if (!this.activa) return false; // el navegador no deja hablar hasta que se toque la pantalla una vez
+      this.cola.push({ texto, rol, alIniciar });
       this.siguiente();
+      return true;
     },
     siguiente() {
       if (this.hablando || !this.cola.length) return;
       const it = this.cola.shift(), c = estado?.config || {};
       const u = new SpeechSynthesisUtterance(it.texto), v = this.elegir(it.rol);
+      let inicio = false;
+      const empezar = () => { if (inicio) return; inicio = true; it.alIniciar?.(); };
+      u.onstart = empezar;
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
       u.pitch = it.rol === 'numero' ? 0.6 : 1.4;      // grave = masculina, aguda = femenina
       u.rate = it.rol === 'numero' ? 1 : 0.95;
@@ -39,7 +42,7 @@
       u.volume = Math.max(0, Math.min(1, (vol ?? 100) / 100)); // el volumen configurado se aplica de verdad
       this.hablando = true;
       let fin = false;
-      const listo = () => { if (fin) return; fin = true; this.hablando = false; this.siguiente(); };
+      const listo = () => { if (fin) return; empezar(); fin = true; this.hablando = false; this.siguiente(); };
       u.onend = listo; u.onerror = listo; setTimeout(listo, 15000); // seguro por si el navegador no avisa el final
       try { speechSynthesis.resume(); } catch (_) {}
       speechSynthesis.speak(u);
@@ -60,8 +63,8 @@
 
   // Aviso de estado grande y claro sobre cualquier diseño.
   function bannerEstado() {
-    const b = document.getElementById('banner-estado'); if (!b || !estado) return;
-    const p = estado.partida, ganga = estado.ganga || {};
+    const b = document.getElementById('banner-estado'); if (!b || !estadoVisible) return;
+    const p = estadoVisible.partida, ganga = estadoVisible.ganga || {};
     let t = '', cl = '';
     if (p?.estado === 'pausada') { t = '⏸ PARTIDA EN PAUSA'; cl = 'pausa'; }
     else if (p?.estado === 'cancelada') { t = `PARTIDA #${p.numero} CANCELADA`; cl = 'cancelada'; }
@@ -70,7 +73,7 @@
     else if (ganga.abierta) { t = `🎁 PREMIO GANGA: ${ganga.nombre} · ¡COMPRA TU CARTÓN DE TABLA LLENA!`; cl = 'ganga'; }
     b.textContent = t; b.className = t ? 'ver ' + cl : '';
   }
-  function pintar() { if (estado && actual) window.BingoEstilos[actual].actualizar(root, estado); bannerEstado(); }
+  function pintar() { if (estadoVisible && actual) window.BingoEstilos[actual].actualizar(root, estadoVisible); bannerEstado(); }
   function aplicarEstilo(nombre) {
     if (!window.BingoEstilos[nombre]) nombre = 'clasico';
     if (nombre === actual) return;
@@ -81,13 +84,14 @@
   }
   function recibir(e) {
     const previo = estado;
-    estado = e;
-    aplicarEstilo(e.estilo);
-    pintar();
     const mismaPartida = previo && previo.partida && e.partida && previo.partida.numero === e.partida.numero;
-    if (mismaPartida && e.bolas.length === previo.bolas.length + 1 && e.ultima) {
-      Voz.decir(`${NOMBRE_LETRA['BINGO'[Math.min(4, Math.floor((e.ultima - 1) / 15))]]}, ${e.ultima}`, 'numero'); // "B 12": cada bola una sola vez
-    }
+    const nuevaBola = mismaPartida && e.bolas.length === previo.bolas.length + 1 && e.ultima;
+    estado = e;
+    const mostrar = () => { estadoVisible = e; aplicarEstilo(e.estilo); pintar(); };
+    if (nuevaBola) {
+      const texto = `${NOMBRE_LETRA['BINGO'[Math.min(4, Math.floor((e.ultima - 1) / 15))]]}, ${e.ultima}`;
+      if (!Voz.decir(texto, 'numero', false, mostrar)) mostrar();
+    } else mostrar();
     if (e.anuncio && e.anuncio.id !== ultimoAnuncio) {
       if (ultimoAnuncio !== null && ['terna', 'bingo', 'inicio', 'ganga', 'cancelada'].includes(e.anuncio.tipo)) Voz.decir(e.anuncio.texto, 'ganador'); // ganadores ya validados y avisos de partida
       ultimoAnuncio = e.anuncio.id;
